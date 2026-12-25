@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#04060d">
 <title>Farid Fadillah Muharam | 3D Animator and Graphic Designer</title>
 
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Farid Fadillah Muharam, 3D Animator and Graphic Designer">
+<meta property="og:description" content="Animation in Blender and Maya, graphic design and UI/UX. Available for work.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Farid Fadillah Muharam","jobTitle":"3D Animator and Graphic Designer","email":"mailto:faridfm2703@gmail.com","sameAs":["https://www.instagram.com/faridfmuharam/","https://www.linkedin.com/in/faridfmuharam"]}</script>
+
 <link rel="icon" href="pict/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,10 +20,10 @@
 
 <style>
   /*
-    Direction: one sky, from night to sunrise.
-    - The top is almost black, then the blue and teal of the original background (pict/bg.png) come up as you scroll.
-    - The page gradient is time passing. Pink from the ARIE logo is the sunrise, so before dawn it only marks selection and the main action.
-    - The logo triangle becomes the satellite around the portrait and the mountains on the horizon.
+    One moon, from new crescent to full moon, then sunrise. Muharam is the first month of the Hijri calendar and starts with a new crescent.
+    - In the hero the pointer is the light. Scrolling fills the moon until it covers the name and becomes the ground of the next section.
+    - Things "wax": pictures light up from one edge, buttons fill with a disc.
+    - Pink comes from the ARIE logo. Until dawn it only marks selection and the main action. See DESIGN.md.
   */
   :root{
     --bg:#111c38;
@@ -27,6 +33,9 @@
     --line:#5871a0;
     --ink:#f7f5fb;
     --dim:#c6cfe6;
+    --moon:#e8e4ee;
+    --moon-dim:#4b4766;
+    --night:#04060d;
     --key:#f3a3c0;
     --key-ink:#2b1230;
     --radius:10px;
@@ -37,6 +46,7 @@
     --gutter:clamp(18px, 4vw, 56px);
   }
 
+  ::selection{ background:var(--key); color:var(--key-ink); }
   @property --lamp{ syntax:'<percentage>'; inherits:true; initial-value:0%; }
 
   *, *::before, *::after{ box-sizing:border-box; }
@@ -59,15 +69,18 @@
   .skip:focus{ top:10px; }
 
   .btn{
-    display:inline-flex; align-items:center; justify-content:center;
+    position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; justify-content:center;
     min-height:48px; padding:10px 22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel);
-    font-weight:600; font-size:16px; line-height:1.2; text-decoration:none;
-    transition:background-color .15s, border-color .15s, transform .15s;
+    font-weight:600; font-size:16px; line-height:1.2; text-decoration:none; --disc:var(--moon); --on:var(--well);
+    transition:color .3s, border-color .3s, transform .15s;
   }
-  .btn:hover{ background:var(--panel-hi); border-color:var(--dim); }
+  /* A disc of light grows from where the pointer comes in. */
+  .btn::before, .filters button::before{ content:''; position:absolute; z-index:-1; left:var(--bx, 50%); top:var(--by, 50%); width:240%; aspect-ratio:1; border-radius:50%; background:var(--disc); translate:-50% -50%; scale:0; transition:scale .55s var(--ease); }
+  .btn:hover::before, .btn:focus-visible::before{ scale:1; }
+  .btn:hover, .btn:focus-visible{ color:var(--on); border-color:var(--disc); }
   .btn:active{ transform:scale(.96, .92); }
-  .btn-key{ background:var(--key); border-color:var(--key); color:var(--key-ink); }
-  .btn-key:hover{ background:#ffc0d6; border-color:#ffc0d6; }
+  .btn-key{ background:var(--key); border-color:var(--key); color:var(--key-ink); --disc:var(--ink); --on:var(--key-ink); }
+  .btn-key:hover, .btn-key:focus-visible{ background:var(--key); box-shadow:inset 0 0 0 1px var(--ink); }
 
   .title{
     font-family:var(--display); font-weight:800; font-variation-settings:'wdth' 112;
@@ -93,16 +106,21 @@
   .top .logo img{ width:66px; height:auto; }
   .top ul{ display:flex; }
   .top li a{ display:flex; align-items:center; min-height:44px; padding:0 clamp(8px, 1.3vw, 16px); color:var(--dim); font-weight:500; font-size:16px; text-decoration:none; }
-  .top li a:hover{ color:var(--ink); }
-  .top li a[aria-current]{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--key); text-decoration-thickness:3px; text-underline-offset:7px; }
+  .top li a span{ padding-block:6px; background:linear-gradient(var(--key), var(--key)) 0 100% / 0 3px no-repeat; transition:background-size .35s var(--ease); }
+  .top li a:hover, .top li a[aria-current]{ color:var(--ink); }
+  .top li a:hover span, .top li a[aria-current] span{ background-size:100% 3px; }
 
   /* ---------- Hero ---------- */
-  .hero{
-    display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr); align-items:center; gap:clamp(28px, 5vw, 88px);
-    min-height:min(100svh - var(--header-h), 860px); padding-block:24px 72px; position:relative;
+  .hero{ position:relative; height:240svh; margin-top:calc(var(--header-h) * -1); }
+  .hero-stage{ position:sticky; top:0; height:100svh; min-height:600px; overflow:hidden; }
+  .hero-in{
+    display:grid; grid-template-columns:minmax(0, 1.22fr) minmax(0, 1fr); align-items:center; gap:clamp(28px, 4vw, 72px);
+    height:100%; padding-block:calc(var(--header-h) + 8px) 64px;
   }
+  html.is-still .hero{ height:auto; }
+  html.is-still .hero-stage{ position:relative; }
   .name{ container-type:inline-size; }
-  .name h1{ font-family:var(--display); font-weight:900; font-size:18.5cqi; line-height:.84; text-transform:uppercase; }
+  .name-big{ font-family:var(--display); font-weight:900; font-size:18.5cqi; line-height:.84; text-transform:uppercase; }
   .name-line{ display:block; white-space:nowrap; }
   .name-line:first-child{ font-size:1.2em; }
   .name-line span{ display:inline-block; font-variation-settings:'wdth' var(--w, 85); }
@@ -110,46 +128,66 @@
   .lede{ max-width:46ch; margin-top:8px; color:var(--dim); font-size:clamp(1.05rem, 1.35vw, 1.2rem); line-height:1.5; text-wrap:pretty; }
   .hero-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-top:24px; }
 
-  .orbit{ position:relative; width:min(100%, 500px); aspect-ratio:1; justify-self:center; display:grid; place-items:center; }
+  .orbit{ position:relative; z-index:2; width:min(100%, 600px, 100svh - 200px); aspect-ratio:1; justify-self:center; display:grid; place-items:center; }
   .orbit svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+  .moon{ position:absolute; inset:4.5%; border-radius:50%; pointer-events:none; will-change:transform; background:radial-gradient(circle at 24% 62%, #0b1224 57%, var(--moon) 60%); }
+  .has-gl .moon{ background:none; }
+  .moon canvas{ display:block; width:100%; height:100%; }
+  .moon::after{ content:''; position:absolute; inset:-1%; border-radius:50%; background:var(--moon); opacity:var(--flat, 0); }
+  .rim, .portrait, .satellite{ will-change:transform, opacity; }
   .ring{ fill:none; stroke:#8196c4; stroke-width:1.2; stroke-dasharray:4 4; }
   .orbit text{ fill:var(--ink); font-family:var(--display); font-weight:800; font-size:31px; font-variation-settings:'wdth' 96; text-anchor:middle; pointer-events:auto; }
   .orbit a:hover text{ fill:var(--key); }
-  .portrait{ position:relative; width:75%; margin-bottom:9%; transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .25s ease-out; }
-  .portrait img{ width:100%; height:auto; }
+  .portrait{ position:relative; width:64%; margin-bottom:4%; translate:0 var(--sink, 0px); transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .25s ease-out; }
+  .portrait img{ display:block; width:100%; height:auto; }
+  /* A small copy of the same photo, shown until pict/profile.png (2 MB) has arrived. */
+  .portrait .wait{ background:url(data:image/webp;base64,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) 0 0/100% 100% no-repeat; }
   .portrait img:first-child{ filter:grayscale(1) contrast(1.05); }
   /* The colour photo sits on top and shows only inside a circle that follows the pointer, like a lamp. */
   .portrait .lit{ position:absolute; inset:0; clip-path:circle(var(--lamp) at var(--lx, 50%) var(--ly, 40%)); transition:--lamp .45s var(--ease); }
   .orbit.is-lit{ --lamp:36%; }
   .orbit.is-full{ --lamp:150%; }
-  .satellite{ position:absolute; inset:0; pointer-events:none; transform:rotate(var(--turn, -40deg)); }
+  .satellite{ position:absolute; inset:0; opacity:var(--rim, 1); pointer-events:none; transform:rotate(var(--turn, -40deg)); }
   .satellite::before{ content:''; position:absolute; left:50%; top:-12px; width:26px; height:23px; margin-left:-13px; background:var(--key); clip-path:polygon(50% 0, 100% 100%, 0 100%); }
-  .sky-note{ position:absolute; left:var(--gutter); bottom:20px; color:var(--dim); font-size:15px; }
+  .orbit svg{ opacity:var(--rim, 1); }
+  .moon-note{ position:absolute; inset:auto 0 20px; color:var(--dim); font-size:15px; line-height:1.45; }
 
   /* ---------- Work ---------- */
   .work{ padding-block:clamp(40px, 5vw, 72px) clamp(56px, 7vw, 104px); }
   .work-tools{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 32px; margin-top:24px; }
   .filters{ display:flex; flex-wrap:wrap; gap:8px; }
   .filters button{ min-height:46px; padding:8px 16px; border:1px solid var(--line); border-radius:var(--radius); background:none; color:var(--dim); font-weight:500; font-size:16px; transition:background-color .15s, color .15s; }
-  .filters button:hover{ background:var(--panel-hi); color:var(--ink); }
-  .filters button:active{ background:var(--line); }
+  .filters button{ position:relative; isolation:isolate; overflow:hidden; --disc:var(--moon); }
+  .filters button:hover::before{ scale:1; }
+  .filters button:hover{ color:var(--well); }
   .filters button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--well); }
   .search{ position:relative; flex:0 1 300px; }
   .search input{ width:100%; min-height:46px; padding:8px 16px 8px 44px; border:1px solid var(--line); border-radius:var(--radius); background:var(--well); color:var(--ink); font:inherit; font-size:16px; }
   .search input::placeholder{ color:var(--dim); opacity:1; }
   .search svg{ position:absolute; left:15px; top:14px; width:18px; height:18px; fill:none; stroke:var(--dim); stroke-width:2; pointer-events:none; }
-  .grid{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:36px 24px; margin-top:32px; }
-  /* The two showreels are the main work, so they get half the row each. */
+  .grid{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:clamp(48px, 6vw, 96px) 24px; margin-top:clamp(32px, 4vw, 56px); }
   .card{ grid-column:span 3; }
-  .card.is-wide, .grid.is-filtered .card{ grid-column:span 6; }
   .card button{ display:block; width:100%; padding:0; border:0; border-radius:var(--radius); background:none; text-align:left; touch-action:manipulation; }
+  /* The two showreels are the main work: nearly full width, one from each side. */
+  .grid:not(.is-filtered) .is-wide{ grid-column:1 / -1; }
+  .grid:not(.is-filtered) .is-wide button{ display:grid; grid-template-columns:minmax(0, 2.6fr) minmax(0, 1fr); align-items:end; gap:clamp(20px, 3vw, 48px); }
+  .grid:not(.is-filtered) .is-wide:nth-child(2) button{ grid-template-columns:minmax(0, 1fr) minmax(0, 2.6fr); }
+  .grid:not(.is-filtered) .is-wide:nth-child(2) .card-media{ order:2; }
+  .grid:not(.is-filtered) .is-wide .card-text b{ font-family:var(--display); font-weight:800; font-variation-settings:'wdth' 90; font-size:clamp(1.7rem, 3.3vw, 3.2rem); line-height:1; }
+  .grid:not(.is-filtered) .card:nth-child(4){ margin-top:72px; } .grid:not(.is-filtered) .card:nth-child(5){ margin-top:24px; } .grid:not(.is-filtered) .card:nth-child(6){ margin-top:96px; }
+  .grid.is-filtered .card{ grid-column:span 6; }
   .card-media{ position:relative; display:block; overflow:hidden; aspect-ratio:4/3; border-radius:var(--radius); background:var(--well); transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .25s ease-out; }
   .is-wide .card-media, .is-filtered .card-media{ aspect-ratio:16/9; }
   .card-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.04) translate(var(--px, 0), var(--py, 0)); transition:transform .25s ease-out; }
+  /* The night side of the picture. It slides off when the card comes into view, and completely under the pointer. */
+  .card-media::after{ content:''; position:absolute; inset:0 auto 0 0; width:250%; background:linear-gradient(90deg, rgb(4 6 13 / .9) 40%, transparent 60%); translate:-48% 0; transition:translate 1.1s var(--ease); }
+  .js:not(.is-still) .card:not(.in) .card-media::after{ translate:0 0; }
+  .card.in:hover .card-media::after, .card.in button:focus-visible .card-media::after{ translate:-60% 0; transition-duration:.6s; }
   .card button:active .card-media{ transform:scale(.98); }
   .card-text{ display:block; padding-top:12px; line-height:1.35; }
   .card-text b{ display:block; font-weight:600; font-size:1.12rem; }
-  .is-wide .card-text b{ font-size:1.35rem; }
+  .card-desc{ display:none; font-weight:400; margin-top:14px; color:var(--dim); font-size:16px; line-height:1.5; }
+  .grid:not(.is-filtered) .card-desc{ display:block; }
   .card:hover b, .card button:focus-visible b{ text-decoration:underline; text-decoration-color:var(--key); text-decoration-thickness:3px; text-underline-offset:5px; }
   .card-text small{ display:flex; align-items:center; gap:7px; margin-top:4px; color:var(--dim); font-weight:400; font-size:15px; }
   .card-text small img{ width:18px; height:18px; object-fit:contain; }
@@ -159,10 +197,8 @@
   /* ---------- Movement ---------- */
   .bend{ display:inline-block; white-space:nowrap; }
   .bend span{ display:inline-block; font-variation-settings:'wdth' var(--w, 100); }
-  .js .card{ transition:opacity .6s ease-out, translate .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--wait, 0s); }
-  .js .card:not(.in){ opacity:0; translate:0 56px; }
   .btn{ translate:var(--mx, 0) var(--my, 0); }
-  .hero .btn, .contact .btn{ transition:background-color .15s, border-color .15s, transform .15s, translate .25s ease-out; }
+  .hero .btn, .contact .btn{ transition:color .3s, border-color .3s, transform .15s, translate .25s ease-out; }
   .peek{ position:fixed; left:0; top:0; z-index:15; display:flex; pointer-events:none; opacity:0; scale:.85; transition:opacity .18s, scale .25s var(--ease); }
   .peek.is-on{ opacity:1; scale:1; }
   .peek img{ width:210px; height:142px; border-radius:var(--radius); object-fit:cover; rotate:-4deg; }
@@ -171,17 +207,24 @@
   .peek small{ display:block; font-weight:400; font-size:15px; }
 
   /* ---------- What I do ---------- */
-  .skills{ padding-block:clamp(40px, 5vw, 72px) clamp(20px, 3vw, 40px); }
-  .say{ max-width:44ch; font-family:var(--display); font-weight:700; font-variation-settings:'wdth' 88; font-size:clamp(1.75rem, 4.1vw, 3.7rem); line-height:1.22; }
+  /* The full moon's light. It has no edge: below the sentence it fades into the night. */
+  .skills{ --fade:clamp(200px, 30vw, 440px); position:relative; isolation:isolate; margin-top:-30svh; padding-block:24svh calc(var(--fade) + 24px); color:var(--well); }
+  .skills::before{ content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(in oklab, var(--moon) calc(100% - var(--fade)), #b3a6dc calc(100% - var(--fade) * .55), #6f7cc4);
+    -webkit-mask-image:linear-gradient(transparent, #000 20svh, #000 calc(100% - var(--fade)), rgb(0 0 0 / .86) calc(100% - var(--fade) * .8), rgb(0 0 0 / .5) calc(100% - var(--fade) * .5), rgb(0 0 0 / .14) calc(100% - var(--fade) * .2), transparent);
+    mask-image:linear-gradient(transparent, #000 20svh, #000 calc(100% - var(--fade)), rgb(0 0 0 / .86) calc(100% - var(--fade) * .8), rgb(0 0 0 / .5) calc(100% - var(--fade) * .5), rgb(0 0 0 / .14) calc(100% - var(--fade) * .2), transparent); }
+  html.is-still .skills{ margin-top:0; }
+  .skills :focus-visible{ outline-color:var(--well); }
+  .skills .btn{ background:transparent; border-color:var(--moon-dim); --disc:var(--well); --on:var(--ink); }
+  .say{ max-width:none; font-family:var(--display); font-weight:700; font-variation-settings:'wdth' 88; font-size:clamp(1.8rem, 5.6vw, 5.6rem); line-height:1.14; letter-spacing:-.015em; }
   .say span{ white-space:nowrap; }
-  .say button{ display:inline; padding:0 .06em; border:0; background:none; font:inherit; font-variation-settings:inherit; line-height:1; text-align:inherit; text-decoration:underline; text-decoration-color:var(--key); text-decoration-thickness:.07em; text-underline-offset:.14em; transition:background-color .15s, color .15s; }
-  .say button:hover{ color:var(--key); }
+  .say button{ display:inline; margin:0 -.06em; padding:0 .06em; border:0; background:none; font:inherit; font-variation-settings:inherit; line-height:1; text-align:inherit; text-decoration:underline; text-decoration-color:var(--key); text-decoration-thickness:.07em; text-underline-offset:.14em; transition:background-color .15s, color .15s; }
+  .say button:hover{ background:var(--well); color:var(--moon); text-decoration-color:transparent; }
   .say button[aria-pressed="true"]{ background:var(--key); color:var(--key-ink); text-decoration-color:transparent; }
   .proof{ min-height:150px; margin-top:28px; }
-  .proof > p{ color:var(--dim); }
+  .proof > p{ color:var(--moon-dim); }
   .proof ul{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
   .proof .btn{ min-height:58px; gap:12px; text-align:left; }
-  .proof .btn small{ display:block; margin-top:3px; color:var(--dim); font-weight:400; font-size:15px; }
+  .proof .btn small{ display:block; margin-top:3px; opacity:.85; font-weight:400; font-size:15px; }
   .proof .btn img{ width:58px; height:44px; margin-left:-12px; border-radius:5px; object-fit:cover; }
 
   /* ---------- Path ---------- */
@@ -190,6 +233,8 @@
   .path-intro mark{ background:none; color:var(--key); font-weight:600; }
   .path-chart{ position:relative; margin-top:clamp(28px, 4vw, 48px); --label:clamp(260px, 30%, 420px); }
   .path-years{ position:relative; height:30px; margin-left:var(--label); color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums; }
+  .path-years{ position:sticky; top:84px; z-index:3; background:var(--well); border-radius:4px; }
+  .path-chart ol{ padding-top:10px; }
   .path-years span{ position:absolute; padding-left:6px; border-left:1px solid var(--line); height:100%; }
   .job{ border-top:1px solid var(--line); }
   .job:last-child{ border-bottom:1px solid var(--line); }
@@ -203,6 +248,8 @@
   .job-plus::before, .job-plus::after{ content:''; position:absolute; left:50%; top:50%; width:12px; height:2px; margin:-1px 0 0 -6px; background:var(--ink); transition:transform .25s var(--ease), background-color .15s; }
   .job-plus::after{ transform:rotate(90deg); }
   .job.is-open .job-plus::after{ transform:none; }
+  .job-label b{ transition:translate .35s var(--ease); }
+  .job button:hover .job-label b{ translate:10px 0; }
   .job button:hover .job-plus{ background:var(--key); border-color:var(--key); }
   .job button:hover .job-plus::before, .job button:hover .job-plus::after{ background:var(--key-ink); }
   .job-label b, .job-label span, .job-label small{ display:block; }
@@ -229,25 +276,29 @@
   .job-lane i{ background:#9db0d6; }
 
   /* ---------- Dawn ---------- */
-  .dawn{ position:relative; margin-top:-2px; height:clamp(300px, 40vw, 600px); overflow:hidden; background:linear-gradient(in oklab, #2b5473 0, #566f98 34%, #9c88b4 66%, #e3a0bf 90%); }
+  .dawn{ position:relative; margin-top:-2px; height:clamp(420px, 52vw, 780px); overflow:hidden; background:linear-gradient(in oklab, #2b5473 0, #566f98 34%, #9c88b4 66%, #e3a0bf 90%); }
   .dawn i{ position:absolute; inset:0 -4% -4px; transition:transform .35s ease-out; }
-  .dawn .sun{ inset:auto; left:63%; top:26%; width:clamp(84px, 12vw, 176px); aspect-ratio:1; border-radius:50%; background:#fbd3cf; transform:translate(calc(var(--sway, 0) * -14px), calc(var(--rise, 0) * 34vw)); }
+  .dawn .sun{ inset:auto; left:62%; top:20%; width:clamp(110px, 16vw, 250px); aspect-ratio:1; border-radius:50%; background:#fbd9d2; transform:translate(calc(var(--sway, 0) * -14px), calc(var(--rise, 0) * 30vw)); }
   .dawn .far{ background:#a184b0; clip-path:polygon(0 100%, 0 84%, 11% 56%, 21% 80%, 37% 42%, 52% 78%, 63% 62%, 74% 80%, 88% 50%, 100% 72%, 100% 100%); transform:translate(calc(var(--sway, 0) * 10px), calc(var(--rise, 0) * 26%)); }
   .dawn .mid{ background:#cb93ba; clip-path:polygon(0 100%, 0 78%, 14% 88%, 30% 64%, 44% 88%, 58% 72%, 71% 90%, 85% 68%, 100% 88%, 100% 100%); transform:translate(calc(var(--sway, 0) * 20px), calc(var(--rise, 0) * 18%)); }
   .dawn .near{ background:var(--key); clip-path:polygon(0 100%, 0 97%, 16% 80%, 27% 94%, 47% 76%, 60% 95%, 76% 70%, 93% 92%, 100% 86%, 100% 100%); transform:translate(calc(var(--sway, 0) * 34px), calc(var(--rise, 0) * 10%)); }
 
   .contact{ position:relative; padding-block:clamp(28px, 4vw, 56px) 24px; margin-top:-3px; background:linear-gradient(in oklab, #f3a3c0, #f8c3bd); color:var(--key-ink); }
   .contact :focus-visible{ outline-color:var(--key-ink); }
-  .contact h2{ font-family:var(--display); font-weight:900; font-size:clamp(2.5rem, 8.6vw, 8.4rem); line-height:1; text-wrap:balance; }
+  .contact h2{ font-family:var(--display); font-weight:900; font-size:clamp(2.6rem, 10.8vw, 10.8rem); line-height:1; text-wrap:balance; }
   .contact .lead{ margin-top:20px; font-size:clamp(1.15rem, 1.8vw, 1.45rem); }
   .contact-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-  .contact .btn{ background:transparent; border-color:var(--key-ink); color:var(--key-ink); }
-  .contact .btn:hover{ background:rgb(43 18 48 / .12); }
-  .contact .btn-solid{ background:var(--key-ink); color:#fff; }
-  .contact .btn-solid:hover{ background:#532a58; }
+  .contact .btn{ --disc:var(--key-ink); --on:#fff; background:transparent; border-color:var(--key-ink); color:var(--key-ink); }
+  .contact .btn-solid{ --disc:#fff; --on:var(--key-ink); background:var(--key-ink); color:#fff; }
   footer{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 24px; margin-top:clamp(56px, 8vw, 110px); font-size:15px; }
   footer a{ display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
   footer a:hover{ text-decoration-thickness:3px; }
+
+  .contact .btn:hover, .contact .btn:focus-visible{ color:var(--on); border-color:var(--key-ink); }
+
+  /* The picture you open grows into the pop-up, and goes back when you close it. */
+  ::view-transition-group(piece){ animation-duration:.5s; animation-timing-function:cubic-bezier(.3,0,.2,1); }
+  ::view-transition-old(piece), ::view-transition-new(piece){ width:100%; height:100%; object-fit:cover; }
 
   /* ---------- Project dialog ---------- */
   .project{
@@ -306,9 +357,18 @@
   img, iframe{ -webkit-user-drag:none; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
 
   @media (max-width:820px){
-    .hero{ grid-template-columns:minmax(0, 1fr); min-height:0; padding-block:22px 84px; gap:36px; }
-    .orbit{ width:min(100%, 360px); }
-    .card{ grid-column:span 6; }
+    .hero{ height:200svh; }
+    .hero-stage{ min-height:640px; }
+    .hero-in{ display:flex; flex-direction:column-reverse; justify-content:space-between; align-items:stretch; gap:20px; padding-block:calc(var(--header-h) + 22px) 28px; }
+    .orbit{ width:min(86vw, 100svh - 300px - 47vw); min-width:160px; align-self:center; }
+    .moon-note{ display:none; }
+    .role{ margin-top:16px; }
+    .lede{ font-size:1rem; line-height:1.4; }
+    .hero-actions{ margin-top:16px; }
+    .card, .grid.is-filtered .card{ grid-column:span 6; }
+    .grid:not(.is-filtered) .card:nth-child(n){ margin-top:0; }
+    .grid:not(.is-filtered) .is-wide:nth-child(n) button{ display:block; }
+    .card-media::after{ translate:-52% 0; }
     .path-chart{ --label:0px; }
     .job button{ grid-template-columns:minmax(0, 1fr) 28px; }
     .job-lane{ grid-column:1 / 3; margin-top:12px; }
@@ -328,7 +388,7 @@
     .is-scrolled .top-bar{ padding-inline:12px; }
     .contact-row .btn, .proof li, .proof .btn{ width:100%; }
     .proof .btn{ justify-content:flex-start; }
-    .card, .grid.is-filtered .card{ grid-column:span 12; }
+    .card:not(.is-wide), .grid.is-filtered .card{ grid-column:span 12; }
     .search{ flex-basis:100%; }
     .stage .step{ width:44px; height:44px; margin-top:-22px; }
     .stage .prev{ left:8px; } .stage .next{ right:8px; }
@@ -337,9 +397,8 @@
 
   @media (prefers-reduced-motion:reduce){
     html{ scroll-behavior:auto; }
-    *, *::before, *::after{ transition-duration:.01ms !important; }
-    .sky-note{ display:none; }
-    .js .card:not(.in){ opacity:1; translate:none; }
+    *, *::before, *::after{ transition:none !important; }
+  ::view-transition-group(*){ animation:none !important; }
   }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -356,50 +415,53 @@
     <a class="logo" href="#home" aria-label="ARIE, back to top"><img src="pict/logo.png" alt="" width="286" height="138"></a>
     <nav aria-label="Sections">
       <ul>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#path">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#skills"><span>Skills</span></a></li>
+        <li><a href="#work"><span>Work</span></a></li>
+        <li><a href="#path"><span>Experience</span></a></li>
+        <li><a href="#contact"><span>Contact</span></a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="hero wrap" id="home">
-    <div>
-      <div class="name" id="name">
-        <h1>
-          <span class="sr">Farid Fadillah Muharam</span>
-          <span aria-hidden="true">
-            <span class="name-line">Farid</span>
-            <span class="name-line">Fadillah</span>
-            <span class="name-line">Muharam</span>
-          </span>
-        </h1>
+  <div class="hero" id="home">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-in wrap">
+        <div>
+          <h1 class="sr">Farid Fadillah Muharam</h1>
+          <div class="name" id="name" aria-hidden="true">
+            <div class="name-big">
+              <span class="name-line">Farid</span>
+              <span class="name-line">Fadillah</span>
+              <span class="name-line">Muharam</span>
+            </div>
+          </div>
+          <p class="role">3D Animator and Graphic Designer</p>
+          <p class="lede">I create dynamic animations and impactful designs using tools like Blender and Figma. Let's bring your ideas to life!</p>
+          <div class="hero-actions">
+            <a class="btn btn-key" href="pict/cv-farid-fadillah-muharam.pdf" download>Download CV</a>
+            <a class="btn" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <div class="orbit" id="orbit">
+          <div class="moon" id="moon" aria-hidden="true"><canvas id="moonCanvas"></canvas></div>
+          <svg viewBox="0 0 500 500">
+            <path class="ring" d="M83.4 435A249 249 0 1 1 416.6 435"/>
+            <path id="ringText" d="M1 250A249 249 0 0 0 499 250" fill="none"/>
+            <a href="#contact"><text dy=".35em"><textPath href="#ringText" startOffset="50%">Available for work</textPath></text></a>
+          </svg>
+          <div class="portrait" id="portrait"><img class="wait" onload="this.classList.remove('wait')" src="pict/profile.png" width="1599" height="1725" fetchpriority="high" alt="Portrait of Farid Fadillah Muharam" draggable="false"><img class="lit" src="pict/profile.png" width="1599" height="1725" alt="" draggable="false"></div>
+          <span class="satellite" aria-hidden="true"></span>
+        </div>
       </div>
-      <p class="role">3D Animator and Graphic Designer</p>
-      <p class="lede">I create dynamic animations and impactful designs using tools like Blender and Figma. Let's bring your ideas to life!</p>
-      <div class="hero-actions">
-        <a class="btn btn-key" href="pict/cv-farid-fadillah-muharam.pdf" download>Download CV</a>
-        <a class="btn" href="#contact">Contact me</a>
-      </div>
+      <div class="moon-note"><p class="wrap">Muharam is the first month of the Hijri calendar. It begins with a new crescent.</p></div>
     </div>
-    <div class="orbit" id="orbit">
-      <div class="portrait" id="portrait"><img src="pict/profile.png" width="1599" height="1725" fetchpriority="high" alt="Portrait of Farid Fadillah Muharam" draggable="false"><img class="lit" src="pict/profile.png" width="1599" height="1725" alt="" draggable="false"></div>
-      <svg viewBox="0 0 500 500">
-        <path class="ring" d="M83.4 435A249 249 0 1 1 416.6 435"/>
-        <path id="ringText" d="M1 250A249 249 0 0 0 499 250" fill="none"/>
-        <a href="#contact"><text dy=".35em"><textPath href="#ringText" startOffset="50%">Available for work</textPath></text></a>
-      </svg>
-      <span class="satellite" aria-hidden="true"></span>
-    </div>
-    <p class="sky-note">Tap the sky to send a shooting star.</p>
   </div>
 
   <section class="skills" id="skills">
     <div class="wrap">
-      <h2 class="sr">Skills</h2>
+      <h2 class="sr">What I do</h2>
       <p class="say" id="say">I do <span><button type="button" data-skill="design">design</button>,</span> <span><button type="button" data-skill="animation">animation</button>,</span> <button type="button" data-skill="uiux">interfaces</button> and <span><button type="button" data-skill="content">content</button>.</span> I also know <span><button type="button" data-skill="sales">sales</button>,</span> <span><button type="button" data-skill="service">customer service</button>,</span> <button type="button" data-skill="community">community work</button> and <span><button type="button" data-skill="admin">administration</button>.</span></p>
       <div class="proof" id="proof" aria-live="polite"><p>Pick a word to see where I did it.</p></div>
     </div>
@@ -420,22 +482,22 @@
       <p class="sr" id="found" role="status"></p>
       <div class="grid" id="grid">
         <article class="card is-wide" data-category="3d" data-label="3D Animation" data-tool="Blender" data-youtube="7LkRDoK1qb8" data-cover="project-1" data-desc="Character animation, dialogue lip-sync and body mechanics created in Blender.">
-          <h3><button type="button"><span class="card-media"><img src="pict/project-1.jpg" width="1435" height="831" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Blender Showreel</b><small><img src="pict/tool-blender.png" width="18" height="18" loading="lazy" alt="">Blender, 3D Animation</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #5d5b5c, #665850, #817062)"><img src="pict/project-1.jpg" width="1435" height="831" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Blender Showreel</b><small><img src="pict/tool-blender.png" width="18" height="18" loading="lazy" alt="">Blender, 3D Animation</small><span class="card-desc">Character animation, dialogue lip-sync and body mechanics created in Blender.</span></span></button></h3>
         </article>
         <article class="card is-wide" data-category="3d" data-label="3D Animation" data-tool="Maya" data-youtube="jCf395ERAik" data-cover="project-2" data-desc="Character acting, expressive performance and weight, created in Autodesk Maya.">
-          <h3><button type="button"><span class="card-media"><img src="pict/project-2.jpg" width="1910" height="1080" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Maya Showreel</b><small><img src="pict/tool-maya.png" width="18" height="18" loading="lazy" alt="">Maya, 3D Animation</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #5083ba, #7d6561, #8ea1ad)"><img src="pict/project-2.jpg" width="1910" height="1080" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Maya Showreel</b><small><img src="pict/tool-maya.png" width="18" height="18" loading="lazy" alt="">Maya, 3D Animation</small><span class="card-desc">Character acting, expressive performance and weight, created in Autodesk Maya.</span></span></button></h3>
         </article>
         <article class="card" data-category="design" data-label="Graphic Design" data-tool="Alight Motion" data-prefix="project-3-photo-" data-photos="11" data-desc="Character illustration combined with bold typography, designed for apparel and merchandise.">
-          <h3><button type="button"><span class="card-media"><img src="pict/project-3.jpg" width="1080" height="1121" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Character Graphic Layout</b><small><img src="pict/tool-alignmotion.png" width="18" height="18" loading="lazy" alt="">Alight Motion, 11 images</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #b4968b, #7f755e, #9d9562)"><img src="pict/project-3.jpg" width="1080" height="1121" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Character Graphic Layout</b><small><img src="pict/tool-alignmotion.png" width="18" height="18" loading="lazy" alt="">Alight Motion, 11 images</small></span></button></h3>
         </article>
         <article class="card" data-category="design" data-label="Graphic Design" data-tool="Figma" data-prefix="project-4-photo-" data-photos="14" data-desc="Promotional graphics for services and events, with bold typography and festive visuals.">
-          <h3><button type="button"><span class="card-media"><img src="pict/project-4.jpg" width="1024" height="768" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Event Promotion Graphic</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 14 images</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #ed991c, #db6915, #a79a45)"><img src="pict/project-4.jpg" width="1024" height="768" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Event Promotion Graphic</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 14 images</small></span></button></h3>
         </article>
         <article class="card" data-category="uiux" data-label="UI/UX" data-tool="Figma" data-prefix="project-5-photo-" data-photos="2" data-desc="Practical UI/UX studies exploring modern interface conventions.">
-          <h3><button type="button"><span class="card-media"><img src="pict/project-5.jpg" width="1600" height="1200" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX App Explorations</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 2 images</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #17125d, #6f66a9, #15105e)"><img src="pict/project-5.jpg" width="1600" height="1200" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX App Explorations</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 2 images</small></span></button></h3>
         </article>
         <article class="card" data-category="uiux" data-label="UI/UX" data-tool="Figma" data-prefix="project-6-photo-" data-photos="1" data-desc="Real-world web design projects and study concepts across desktop and mobile.">
-          <h3><button type="button"><span class="card-media"><img src="pict/project-6.jpg" width="6487" height="5265" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX Design Projects</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, UI/UX</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #d5afa0, #c1bbbb, #e4dad6)"><img src="pict/project-6.jpg" width="6487" height="5265" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX Design Projects</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, UI/UX</small></span></button></h3>
         </article>
       </div>
       <div class="empty" id="empty" hidden><p id="emptyText"></p><button type="button" class="btn" id="showAll">Show all projects</button></div>
@@ -518,7 +580,7 @@
   <div class="stage" id="stage"></div>
   <div class="project-foot">
     <div class="reel" id="reel"></div>
-    <button type="button" class="project-next" id="projectNext"></button>
+    <button type="button" class="project-next" id="projectNext">Next project</button>
   </div>
 </dialog>
 
@@ -717,6 +779,37 @@ window.Gallery = (function(){
     var dialog = $('project'), stage = $('stage'), reel = $('reel'), nextButton = $('projectNext');
     var current = null, index = 0, view = null;
 
+    /* Card and pop-up share one picture, so the browser can grow one into the other. */
+    var morphing = false;
+    function mediaOf(p){
+      var el = p && p.el.querySelector('.card-media'), r = el && el.getBoundingClientRect();
+      return r && r.width && r.bottom > 60 && r.top < innerHeight - 60 ? el : null;
+    }
+    function morph(from, to, change){
+      if(still.matches || !document.startViewTransition || !from){ change(); return; }
+      var done = false, target = null, run;
+      function once(){
+        if(done) return;
+        done = true;
+        from.style.viewTransitionName = '';
+        change();
+        target = to();
+        if(target) target.style.viewTransitionName = 'piece';
+      }
+      function end(){ morphing = false; if(target) target.style.viewTransitionName = ''; }
+      from.style.viewTransitionName = 'piece';
+      morphing = true;
+      run = document.startViewTransition(once);
+      run.ready.catch(function(){});
+      run.finished.then(end, end);
+      /* Very large pictures can hold the browser up. The click still has to answer. */
+      setTimeout(function(){ if(!done){ once(); run.skipTransition(); } }, 300);
+    }
+    function launch(p, at){ morph(mediaOf(p), function(){ return stage; }, function(){ openProject(p, at); }); }
+    function leave(){
+      var back = mediaOf(current);
+      morph(back && stage, function(){ return back; }, function(){ dialog.close(); });
+    }
     function openProject(p, at){
       var next = nextOf(p), cover = make('img'), label = make('span');
       current = p;
@@ -740,7 +833,7 @@ window.Gallery = (function(){
       if(!dialog.open){
         dialog.showModal();
         root.classList.add('is-locked');
-        enter(dialog, 'translateY(20px) scale(.98)');
+        if(!morphing) enter(dialog, 'translateY(20px) scale(.98)');
       }
     }
     function nextOf(p){ return projects[(projects.indexOf(p) + 1) % projects.length]; }
@@ -893,16 +986,17 @@ window.Gallery = (function(){
       else return;
       e.preventDefault();
     });
-    $('projectClose').addEventListener('click', function(){ dialog.close(); });
+    $('projectClose').addEventListener('click', leave);
     nextButton.addEventListener('click', function(){ openProject(nextOf(current), 0); });
-    dialog.addEventListener('click', function(e){ if(e.target === dialog) dialog.close(); });
+    dialog.addEventListener('click', function(e){ if(e.target === dialog) leave(); });
+    dialog.addEventListener('cancel', function(e){ e.preventDefault(); leave(); });
     dialog.addEventListener('close', function(){
       root.classList.remove('is-locked');
       stage.replaceChildren();
       current = view = null;
     });
 
-    return openProject;
+    return launch;
   }
 
   return { init: init, preview: preview };
@@ -915,6 +1009,7 @@ window.Gallery = (function(){
   var all = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var clamp = function(v, min, max){ return Math.min(max, Math.max(min, v)); };
   var still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.toggle('is-still', still.matches);
   var wide = matchMedia('(min-width:821px)');
 
   /* ---------- Sky: moves only after a pointer move, scroll or tap, then settles ---------- */
@@ -978,7 +1073,7 @@ window.Gallery = (function(){
       if(now < until || shots.length || awake()) request();
     }
     /* The sky keeps moving only while the first screen is visible; further down it follows the reader. */
-    function awake(){ return scrollY < h * .8; }
+    function awake(){ return scrollY < h * .5; }
     function shoot(x, y){
       var angle = .25 + Math.random() * .5, dir = x > w / 2 ? -1 : 1, v = 620 + Math.random() * 260;
       shots.push({ x: x, y: y, vx: Math.cos(angle) * v * dir, vy: Math.sin(angle) * v, life: 1.1 });
@@ -997,10 +1092,131 @@ window.Gallery = (function(){
     });
     document.documentElement.addEventListener('pointerleave', function(){ mouse = null; wake(); });
     document.querySelector('.night').addEventListener('click', function(e){
-      if(!still.matches && !e.target.closest('a, button, input, label')) shoot(e.clientX, e.clientY);
+      if(!still.matches && !e.target.closest('a, button, input, label, .skills')) shoot(e.clientX, e.clientY);
     });
     resize();
     wake();
+  })();
+
+  /* ---------- The moon: baked once as relief and tone, then only relit ---------- */
+  (function(){
+    var hero = $('home'), stage = $('heroStage'), box = $('moon'), orbit = $('orbit'), canvas = $('moonCanvas');
+    var size = wide.matches ? 1100 : 700, gl = null, light, draw;
+    var REST = { a: 1.98, d: -.5 }, now = { a: 2.9, d: -.5 }, goal = REST, raf = 0, last = 0, t = 0, p = 0;
+
+    var VERT = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+    var BAKE = [
+      'precision highp float;varying vec2 v;',
+      'float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
+      'vec3 h3(vec3 p){return vec3(h1(p),h1(p+17.3),h1(p+41.7));}',
+      'float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}',
+      'float fbm(vec3 p){float a=.5,r=0.;for(int i=0;i<5;i++){r+=a*ns(p);p=p*2.03+7.1;a*=.5;}return r;}',
+      'float cr(vec3 p,float dens){vec3 i=floor(p),f=fract(p);float r=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(float(x),float(y),float(z)),o=h3(i+g);if(o.x*7.13-floor(o.x*7.13)>dens)continue;float R=.18+.32*o.y,d=length(g+.25+.5*o-f)/R;float bowl=smoothstep(.95,.35,d),rim=exp(-pow((d-1.)*5.,2.));r+=(rim*.55-bowl)*R;}return r;}',
+      'float hgt(vec3 n){return fbm(n*5.)*.05+cr(n*2.6+3.,.35)*.10+cr(n*6.+9.,.5)*.05+cr(n*14.,.55)*.022;}',
+      'void main(){float r=length(v);vec3 n=vec3(v,sqrt(max(0.,1.-r*r)));if(r>1.)n=vec3(v/r,0.);',
+      'float e=.004,h=hgt(n);vec3 t1=normalize(cross(n,vec3(0.,1.,.01))),t2=cross(n,t1);',
+      'vec3 g=t1*(hgt(normalize(n+t1*e))-h)/e+t2*(hgt(normalize(n+t2*e))-h)/e;vec3 m=normalize(n-g*.75);',
+      'float sea=smoothstep(.44,.62,fbm(n*1.55+vec3(2.3,.4,1.)));float tone=mix(.98,.62,sea)-.16*fbm(n*9.)+.06;',
+      'gl_FragColor=vec4(m.xy*.5+.5,clamp(tone,0.,1.),1.);}'
+    ].join('\n');
+    var LIT = [
+      'precision highp float;varying vec2 v;uniform sampler2D k;uniform vec3 l;uniform vec3 tint;uniform float px;',
+      'void main(){float r=length(v);vec4 c=texture2D(k,v*.5+.5);vec2 q=c.xy*2.-1.;vec3 m=vec3(q,sqrt(max(0.,1.-dot(q,q))));',
+      'vec3 n=vec3(v,sqrt(max(0.,1.-r*r)));float s=dot(n,l),d=max(0.,dot(m,l))*smoothstep(-.06,.14,s);',
+      'd=pow(d,.62);vec3 col=tint*c.z*d*1.12+vec3(.030,.043,.082)*(.6+c.z)*(1.-d);',
+      'float a=1.-smoothstep(1.-px,1.,r);gl_FragColor=vec4(col*a,a);}'
+    ].join('\n');
+
+    function program(src){
+      var pr = gl.createProgram();
+      [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, src]].forEach(function(x){
+        var sh = gl.createShader(x[0]);
+        gl.shaderSource(sh, x[1]);
+        gl.compileShader(sh);
+        gl.attachShader(pr, sh);
+      });
+      gl.bindAttribLocation(pr, 0, 'p');
+      gl.linkProgram(pr);
+      if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) || 'shader');
+      return pr;
+    }
+    try{
+      canvas.width = canvas.height = size;
+      gl = canvas.getContext('webgl', { alpha: true, antialias: false, preserveDrawingBuffer: true });
+      if(!gl) throw new Error('no webgl');
+      var bake = program(BAKE), lit = program(LIT), tex = gl.createTexture(), fb = gl.createFramebuffer(), quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.viewport(0, 0, size, size);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function(x){ gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      gl.useProgram(bake);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.useProgram(lit);
+      light = gl.getUniformLocation(lit, 'l');
+      var tint = gl.getUniformLocation(lit, 'tint');
+      gl.uniform1f(gl.getUniformLocation(lit, 'px'), 3 / size);
+      /* a: how far the light has moved behind the moon (0 is full, pi is new). d: from which side. */
+      draw = function(a, d){
+        gl.uniform3f(light, Math.sin(a) * Math.cos(d), -Math.sin(a) * Math.sin(d), Math.cos(a));
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      gl.uniform3f(tint, .93, .91, .965);
+      document.documentElement.classList.add('has-gl');
+    }catch(err){ draw = null; }
+
+    var ease = function(a, b){ var x = clamp((p - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+    function stageUpdate(){
+      if(still.matches) return;
+      var h = hero.getBoundingClientRect(), W = innerWidth, H = stage.clientHeight;
+      p = clamp(-h.top / Math.max(1, h.height - H), 0, 1);
+      var o = orbit.getBoundingClientRect(), s = stage.getBoundingClientRect(), d = o.width * .91;
+      var grow = Math.pow(ease(.16, .8), 1.7), cover = Math.hypot(W, H) / d * 1.06, move = ease(.12, .62);
+      var dx = W / 2 - (o.left + o.width / 2), dy = H / 2 - (o.top - s.top + o.height / 2);
+      box.style.transform = 'translate(' + dx * move + 'px,' + dy * move + 'px) scale(' + (1 + (cover - 1) * grow) + ')';
+      box.style.setProperty('--flat', ease(.74, .97).toFixed(3));
+      orbit.style.setProperty('--rim', (1 - ease(.02, .16)).toFixed(3));
+      orbit.style.setProperty('--sink', ease(.04, .6) * H * 1.1 + 'px');
+      orbit.style.pointerEvents = p > .3 ? 'none' : '';
+      wake();
+    }
+    function frame(time){
+      raf = 0;
+      var dt = Math.min(.05, (time - last) / 1000);
+      last = time;
+      t += dt;
+      var full = ease(.0, .42), k = 1 - Math.exp(-dt * 5);
+      var a = (goal.a + (goal === REST ? Math.sin(t * .5) * .07 : 0)) * (1 - full) + .12 * full;
+      var turn = goal.d - now.d;
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      now.a += (a - now.a) * k;
+      now.d += turn * k;
+      draw(now.a, now.d);
+      if(p < .95) wake();
+    }
+    function wake(){ if(draw && !raf && !still.matches && !document.hidden && hero.getBoundingClientRect().bottom > 0) raf = requestAnimationFrame(frame); }
+
+    /* Far from the moon the light comes from behind (a crescent), over the moon it comes from the front (full). */
+    function aim(x, y){
+      var r = orbit.getBoundingClientRect(), dx = x - r.left - r.width / 2, dy = y - r.top - r.height / 2;
+      goal = { a: clamp(.25 + Math.hypot(dx, dy) / r.width * 1.75, .25, 2.15), d: Math.atan2(dy, dx) };
+      wake();
+    }
+    stage.addEventListener('pointermove', function(e){ aim(e.clientX, e.clientY); });
+    stage.addEventListener('pointerleave', function(){ goal = REST; });
+    stage.addEventListener('pointercancel', function(){ goal = REST; });
+    addEventListener('scroll', stageUpdate, { passive: true });
+    addEventListener('resize', stageUpdate);
+    document.addEventListener('visibilitychange', wake);
+    if(draw && still.matches) draw(REST.a, REST.d);
+    stageUpdate();
   })();
 
   /* ---------- Portrait: the satellite follows the pointer around the orbit ---------- */
@@ -1192,9 +1408,7 @@ window.Gallery = (function(){
   /* ---------- Titles stretch like the name: once when they appear, then around the pointer ---------- */
   function bend(el){
     var text = el.textContent, base = el.closest('.contact') ? 100 : 112, letters = [], words = [], focus = null, ready = false, raf = 0;
-    var label = document.createElement('span'), show = document.createElement('span');
-    label.className = 'sr';
-    label.textContent = text;
+    var show = document.createElement('span');
     show.setAttribute('aria-hidden', 'true');
     text.split(' ').forEach(function(t, i){
       var word = document.createElement('span');
@@ -1211,7 +1425,8 @@ window.Gallery = (function(){
       words.push(word);
       show.appendChild(word);
     });
-    el.replaceChildren(label, show);
+    el.setAttribute('aria-label', text);
+    el.replaceChildren(show);
 
     function start(){
       /* Each word keeps its own width, so stretching letters never moves a line break. */
@@ -1244,6 +1459,46 @@ window.Gallery = (function(){
     document.fonts.load('800 40px Anybody').then(start, start);
   }
   if(!still.matches && document.fonts && 'IntersectionObserver' in window) all('.title, .contact h2').forEach(bend);
+
+  /* ---------- Links inside the page glide there. Back to top rewinds the sky: dawn, night, moon, name ---------- */
+  (function(){
+    var raf = 0;
+    function stop(){ cancelAnimationFrame(raf); raf = 0; }
+    function glide(target){
+      stop();
+      var from = scrollY, start = 0, pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      function end(){ return target.id === 'home' ? 0 : clamp(target.getBoundingClientRect().top + scrollY - pad, 0, document.documentElement.scrollHeight - innerHeight); }
+      var time = clamp(700 + Math.abs(end() - from) * .28, 800, 2600);
+      raf = requestAnimationFrame(function step(now){
+        start = start || now;
+        var x = Math.min(1, (now - start) / time);
+        var e = x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2;
+        scrollTo({ top: from + (end() - from) * e, behavior: 'instant' });
+        raf = x < 1 ? requestAnimationFrame(step) : 0;
+      });
+    }
+    document.addEventListener('click', function(e){
+      var link = e.target.closest && e.target.closest('a[href^="#"]:not(.skip)');
+      var target = link && document.getElementById(link.getAttribute('href').slice(1));
+      if(!target || still.matches || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, '', link.getAttribute('href'));
+      if(!target.hasAttribute('tabindex')){ target.tabIndex = -1; target.style.outline = 'none'; }
+      target.focus({ preventScroll: true });
+      glide(target);
+    });
+    /* The visitor's own scrolling always wins. */
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(type){ addEventListener(type, stop, { passive: true }); });
+  })();
+
+  /* ---------- The disc in a button starts where the pointer enters ---------- */
+  document.addEventListener('pointerover', function(e){
+    var b = e.target.closest && e.target.closest('.btn, .filters button');
+    if(!b || b.contains(e.relatedTarget)) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--bx', e.clientX - r.left + 'px');
+    b.style.setProperty('--by', e.clientY - r.top + 'px');
+  });
 
   /* ---------- Main buttons lean toward the pointer ---------- */
   if(!still.matches) all('.hero .btn, .contact .btn').forEach(function(b){
