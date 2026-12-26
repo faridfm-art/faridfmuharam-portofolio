@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Farid Fadillah Muharam, 3D Animator and Graphic Designer. Animation in Blender and Maya, graphic design and UI/UX.">
-<meta name="theme-color" content="#04060d">
+<meta name="theme-color" content="#080b12">
 <title>Farid Fadillah Muharam | 3D Animator and Graphic Designer</title>
 
 <meta property="og:type" content="profile">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Farid Fadillah Muharam","jobTitle":"3D Animator and Graphic Designer","email":"mailto:faridfm2703@gmail.com","sameAs":["https://www.instagram.com/faridfmuharam/","https://www.linkedin.com/in/faridfmuharam"]}</script>
 
-<link rel="icon" href="pict/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f3a3c0' d='M16 2 31 29H1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -26,18 +26,19 @@
     - Pink comes from the ARIE logo. Until dawn it only marks selection and the main action. See DESIGN.md.
   */
   :root{
-    --bg:#111c38;
-    --panel:#192a4c;
-    --panel-hi:#2b4570;
-    --well:#090e20;
-    --line:#5871a0;
-    --ink:#f7f5fb;
-    --dim:#c6cfe6;
-    --moon:#e8e4ee;
-    --moon-dim:#4b4766;
-    --night:#04060d;
+    --bg:#080b12;
+    --panel:#151a24;
+    --panel-hi:#262d3a;
+    --well:#0c1018;
+    --line:#525a6b;
+    --ink:#f4f2ec;
+    --dim:#bfc2c8;
+    --moon:#f3d998;
+    --sea:#12383b;
+    --moon-dim:#4d4020;
+    --night:#080b12;
     --key:#f3a3c0;
-    --key-ink:#2b1230;
+    --key-ink:#1d0f16;
     --radius:10px;
     --ease:cubic-bezier(.3,0,.2,1);
     --display:'Anybody', 'Arial Black', sans-serif;
@@ -50,7 +51,7 @@
   @property --lamp{ syntax:'<percentage>'; inherits:true; initial-value:0%; }
 
   *, *::before, *::after{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top:var(--header-h); background:#04060d; scrollbar-width:none; }
+  html{ scroll-behavior:smooth; scroll-padding-top:var(--header-h); background:var(--night); scrollbar-width:none; }
   html::-webkit-scrollbar{ display:none; } /* the pink line in the header shows how far you are */
   html.is-locked{ overflow:hidden; }
   body{ margin:0; color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%; }
@@ -88,7 +89,7 @@
   }
 
   /* ---------- Sky ---------- */
-  .night{ position:relative; isolation:isolate; overflow-x:clip; background:linear-gradient(in oklab, #04060d 0, #080e1f 16%, #10203f 40%, #1b3a5c 70%, #2b5473 100%); }
+  .night{ position:relative; margin-top:calc(var(--header-h) * -1); isolation:isolate; overflow-x:clip; background:var(--night); }
   #sky{ position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; }
 
   /* ---------- Header: full width at the top, a compact bar once you scroll ---------- */
@@ -102,8 +103,11 @@
   .top-bar{ position:relative; }
   .top-bar::after{ content:''; position:absolute; left:16px; right:16px; bottom:0; height:3px; background:var(--key); transform:scaleX(var(--read, 0)); transform-origin:left; opacity:0; transition:opacity .3s; }
   .is-scrolled .top-bar::after{ opacity:1; }
-  .top .logo{ display:flex; flex-shrink:0; align-items:center; min-height:44px; }
-  .top .logo img{ width:66px; height:auto; }
+  .top .logo{ text-decoration:none; display:flex; flex-shrink:0; align-items:center; min-height:44px; }
+  /* The ARIE logo in flat colour: the triangle is the A, and the same triangle circles the moon. */
+  .mark{ display:flex; align-items:baseline; gap:2px; color:var(--ink); font-family:var(--display); font-weight:800; font-variation-settings:'wdth' 100; font-size:23px; line-height:1; }
+  .mark svg{ fill:var(--key); transform-origin:50% 66.6%; transition:transform .35s var(--ease); }
+  .logo:hover .mark svg{ transform:rotate(120deg); }
   .top ul{ display:flex; }
   .top li a{ display:flex; align-items:center; min-height:44px; padding:0 clamp(8px, 1.3vw, 16px); color:var(--dim); font-weight:500; font-size:16px; text-decoration:none; }
   .top li a span{ padding-block:6px; background:linear-gradient(var(--key), var(--key)) 0 100% / 0 3px no-repeat; transition:background-size .35s var(--ease); }
@@ -111,7 +115,7 @@
   .top li a:hover span, .top li a[aria-current] span{ background-size:100% 3px; }
 
   /* ---------- Hero ---------- */
-  .hero{ position:relative; height:240svh; margin-top:calc(var(--header-h) * -1); }
+  .hero{ position:relative; height:240svh; }
   .hero-stage{ position:sticky; top:0; height:100svh; min-height:600px; overflow:hidden; }
   .hero-in{
     display:grid; grid-template-columns:minmax(0, 1.22fr) minmax(0, 1fr); align-items:center; gap:clamp(28px, 4vw, 72px);
@@ -130,12 +134,12 @@
 
   .orbit{ position:relative; z-index:2; width:min(100%, 600px, 100svh - 200px); aspect-ratio:1; justify-self:center; display:grid; place-items:center; }
   .orbit svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-  .moon{ position:absolute; inset:4.5%; border-radius:50%; pointer-events:none; will-change:transform; background:radial-gradient(circle at 24% 62%, #0b1224 57%, var(--moon) 60%); }
+  .moon{ position:absolute; inset:4.5%; border-radius:50%; pointer-events:none; will-change:transform; background:radial-gradient(circle at 24% 62%, #0a171b 57%, var(--moon) 60%); }
   .has-gl .moon{ background:none; }
   .moon canvas{ display:block; width:100%; height:100%; }
   .moon::after{ content:''; position:absolute; inset:-1%; border-radius:50%; background:var(--moon); opacity:var(--flat, 0); }
   .rim, .portrait, .satellite{ will-change:transform, opacity; }
-  .ring{ fill:none; stroke:#8196c4; stroke-width:1.2; stroke-dasharray:4 4; }
+  .ring{ fill:none; stroke:#7d8491; stroke-width:1.2; stroke-dasharray:4 4; }
   .orbit text{ fill:var(--ink); font-family:var(--display); font-weight:800; font-size:31px; font-variation-settings:'wdth' 96; text-anchor:middle; pointer-events:auto; }
   .orbit a:hover text{ fill:var(--key); }
   .portrait{ position:relative; width:64%; margin-bottom:4%; translate:0 var(--sink, 0px); transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .25s ease-out; }
@@ -153,7 +157,7 @@
   .moon-note{ position:absolute; inset:auto 0 20px; color:var(--dim); font-size:15px; line-height:1.45; }
 
   /* ---------- Work ---------- */
-  .work{ padding-block:clamp(40px, 5vw, 72px) clamp(56px, 7vw, 104px); }
+  .work{ background:linear-gradient(in oklab, transparent, var(--sea)); padding-block:clamp(24px, 3vw, 48px) clamp(56px, 7vw, 104px); }
   .work-tools{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 32px; margin-top:24px; }
   .filters{ display:flex; flex-wrap:wrap; gap:8px; }
   .filters button{ min-height:46px; padding:8px 16px; border:1px solid var(--line); border-radius:var(--radius); background:none; color:var(--dim); font-weight:500; font-size:16px; transition:background-color .15s, color .15s; }
@@ -180,7 +184,7 @@
   .is-wide .card-media, .is-filtered .card-media{ aspect-ratio:16/9; }
   .card-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.04) translate(var(--px, 0), var(--py, 0)); transition:transform .25s ease-out; }
   /* The night side of the picture. It slides off when the card comes into view, and completely under the pointer. */
-  .card-media::after{ content:''; position:absolute; inset:0 auto 0 0; width:250%; background:linear-gradient(90deg, rgb(4 6 13 / .9) 40%, transparent 60%); translate:-48% 0; transition:translate 1.1s var(--ease); }
+  .card-media::after{ content:''; position:absolute; inset:0 auto 0 0; width:250%; background:linear-gradient(90deg, rgb(8 11 18 / .92) 40%, transparent 48%); translate:-60% 0; transition:translate 1.1s var(--ease); }
   .js:not(.is-still) .card:not(.in) .card-media::after{ translate:0 0; }
   .card.in:hover .card-media::after, .card.in button:focus-visible .card-media::after{ translate:-60% 0; transition-duration:.6s; }
   .card button:active .card-media{ transform:scale(.98); }
@@ -207,12 +211,16 @@
   .peek small{ display:block; font-weight:400; font-size:15px; }
 
   /* ---------- What I do ---------- */
-  /* The full moon's light. It has no edge: below the sentence it fades into the night. */
-  .skills{ --fade:clamp(200px, 30vw, 440px); position:relative; isolation:isolate; margin-top:-30svh; padding-block:24svh calc(var(--fade) + 24px); color:var(--well); }
-  .skills::before{ content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(in oklab, var(--moon) calc(100% - var(--fade)), #b3a6dc calc(100% - var(--fade) * .55), #6f7cc4);
-    -webkit-mask-image:linear-gradient(transparent, #000 20svh, #000 calc(100% - var(--fade)), rgb(0 0 0 / .86) calc(100% - var(--fade) * .8), rgb(0 0 0 / .5) calc(100% - var(--fade) * .5), rgb(0 0 0 / .14) calc(100% - var(--fade) * .2), transparent);
-    mask-image:linear-gradient(transparent, #000 20svh, #000 calc(100% - var(--fade)), rgb(0 0 0 / .86) calc(100% - var(--fade) * .8), rgb(0 0 0 / .5) calc(100% - var(--fade) * .5), rgb(0 0 0 / .14) calc(100% - var(--fade) * .2), transparent); }
+  /* The full moon's light. Below the sentence it sinks through the sea green of the page into the night. */
+  .skills{ --fade:clamp(260px, 38vw, 600px); position:relative; isolation:isolate; margin-top:-30svh; padding-block:24svh calc(var(--fade) + 24px); color:var(--well); }
+  .skills::before{ content:''; position:absolute; inset:0; z-index:-1; --f:calc(100% - var(--fade));
+    background:linear-gradient(in oklab, var(--moon) var(--f), #ead296 calc(var(--f) + var(--fade) * 0.1), #cfc088 calc(var(--f) + var(--fade) * 0.24), #93a67a calc(var(--f) + var(--fade) * 0.42), #4b7c69 calc(var(--f) + var(--fade) * 0.58), #1f4f4d calc(var(--f) + var(--fade) * 0.73), #0f2b30 calc(var(--f) + var(--fade) * 0.87), var(--night));
+    /* Only joins the section to the moon behind it, which has the same colour by then. */
+    -webkit-mask-image:linear-gradient(transparent, #000 20svh);
+    mask-image:linear-gradient(transparent, #000 20svh); }
+  html.is-still .skills::before{ -webkit-mask-image:none; mask-image:none; }
   html.is-still .skills{ margin-top:0; }
+  .skills .say button:not(:hover):not([aria-pressed="true"]){ text-decoration-color:#d9527f; }
   .skills :focus-visible{ outline-color:var(--well); }
   .skills .btn{ background:transparent; border-color:var(--moon-dim); --disc:var(--well); --on:var(--ink); }
   .say{ max-width:none; font-family:var(--display); font-weight:700; font-variation-settings:'wdth' 88; font-size:clamp(1.8rem, 5.6vw, 5.6rem); line-height:1.14; letter-spacing:-.015em; }
@@ -233,9 +241,15 @@
   .path-intro mark{ background:none; color:var(--key); font-weight:600; }
   .path-chart{ position:relative; margin-top:clamp(28px, 4vw, 48px); --label:clamp(260px, 30%, 420px); }
   .path-years{ position:relative; height:30px; margin-left:var(--label); color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums; }
-  .path-years{ position:sticky; top:84px; z-index:3; background:var(--well); border-radius:4px; }
-  .path-chart ol{ padding-top:10px; }
-  .path-years span{ position:absolute; padding-left:6px; border-left:1px solid var(--line); height:100%; }
+  .path-years{ position:sticky; top:84px; z-index:3; }
+  /* Same colour as the page: rows disappear under the years without a visible bar. */
+  .path-years::before{ content:''; position:absolute; z-index:-1; inset:-14px 0 0 -6px; background:var(--sea); }
+  .path-years span{ position:absolute; line-height:30px; transition:opacity .15s; }
+  .path-years span.is-under{ opacity:0; }
+  .path-years b{ position:absolute; top:2px; padding:0 8px; border-radius:4px; background:var(--ink); color:var(--well); font-weight:600; line-height:26px; white-space:nowrap; opacity:0; }
+  .path-years b.is-on{ opacity:1; }
+  .path-chart ol{ position:relative; }
+  .path-chart ol::before{ content:''; position:absolute; inset:0 0 0 var(--label); pointer-events:none; background:repeating-linear-gradient(90deg, var(--panel-hi) 0 1px, transparent 1px calc(1200% / var(--total))); }
   .job{ border-top:1px solid var(--line); }
   .job:last-child{ border-bottom:1px solid var(--line); }
   .job h3{ font-size:inherit; font-weight:400; }
@@ -271,19 +285,21 @@
   .job-more p{ max-width:64ch; padding-bottom:18px; color:var(--dim); font-size:14px; line-height:1.5; text-wrap:pretty; }
   .path-cursor{ position:absolute; top:0; bottom:0; width:1px; background:var(--line); pointer-events:none; opacity:0; }
   .path-cursor.is-on{ opacity:1; }
-  .path-cursor span{ position:absolute; top:-2px; left:0; transform:translateX(-50%); padding:3px 8px; background:var(--ink); color:var(--well); font-size:14px; white-space:nowrap; border-radius:2px; }
-  .path{ padding-block:clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px); background:none; }
-  .job-lane i{ background:#9db0d6; }
+  .path{ --line:#4c7a78; --panel-hi:#22504f; padding-block:clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px); background:var(--sea); }
+  .job-lane i{ background:#8fb5ab; }
 
   /* ---------- Dawn ---------- */
-  .dawn{ position:relative; margin-top:-2px; height:clamp(420px, 52vw, 780px); overflow:hidden; background:linear-gradient(in oklab, #2b5473 0, #566f98 34%, #9c88b4 66%, #e3a0bf 90%); }
+  .dawn{ position:relative; margin-top:-2px; height:clamp(420px, 52vw, 780px); overflow:hidden; background:var(--sea); }
   .dawn i{ position:absolute; inset:0 -4% -4px; transition:transform .35s ease-out; }
-  .dawn .sun{ inset:auto; left:62%; top:20%; width:clamp(110px, 16vw, 250px); aspect-ratio:1; border-radius:50%; background:#fbd9d2; transform:translate(calc(var(--sway, 0) * -14px), calc(var(--rise, 0) * 30vw)); }
-  .dawn .far{ background:#a184b0; clip-path:polygon(0 100%, 0 84%, 11% 56%, 21% 80%, 37% 42%, 52% 78%, 63% 62%, 74% 80%, 88% 50%, 100% 72%, 100% 100%); transform:translate(calc(var(--sway, 0) * 10px), calc(var(--rise, 0) * 26%)); }
-  .dawn .mid{ background:#cb93ba; clip-path:polygon(0 100%, 0 78%, 14% 88%, 30% 64%, 44% 88%, 58% 72%, 71% 90%, 85% 68%, 100% 88%, 100% 100%); transform:translate(calc(var(--sway, 0) * 20px), calc(var(--rise, 0) * 18%)); }
+  /* Sunrise as a cut-paper poster: flat rings of light, in the order a real dawn has them. */
+  .dawn .sun{ inset:auto; left:60%; top:40%; width:clamp(110px, 16vw, 250px); aspect-ratio:1; border-radius:50%; background:#ffe7a8;
+    box-shadow:0 0 0 3vw #f7b267, 0 0 0 6.6vw #ec8f5e, 0 0 0 10.8vw #b98a55, 0 0 0 15.4vw #4f7f69, 0 0 0 20.4vw #215553;
+    transform:translate(calc(var(--sway, 0) * -14px), calc(var(--rise, 0) * 26vw)); }
+  .dawn .far{ background:#7a3f50; clip-path:polygon(0 100%, 0 84%, 11% 56%, 21% 80%, 37% 42%, 52% 78%, 63% 62%, 74% 80%, 88% 50%, 100% 72%, 100% 100%); transform:translate(calc(var(--sway, 0) * 10px), calc(var(--rise, 0) * 26%)); }
+  .dawn .mid{ background:#c46a86; clip-path:polygon(0 100%, 0 78%, 14% 88%, 30% 64%, 44% 88%, 58% 72%, 71% 90%, 85% 68%, 100% 88%, 100% 100%); transform:translate(calc(var(--sway, 0) * 20px), calc(var(--rise, 0) * 18%)); }
   .dawn .near{ background:var(--key); clip-path:polygon(0 100%, 0 97%, 16% 80%, 27% 94%, 47% 76%, 60% 95%, 76% 70%, 93% 92%, 100% 86%, 100% 100%); transform:translate(calc(var(--sway, 0) * 34px), calc(var(--rise, 0) * 10%)); }
 
-  .contact{ position:relative; padding-block:clamp(28px, 4vw, 56px) 24px; margin-top:-3px; background:linear-gradient(in oklab, #f3a3c0, #f8c3bd); color:var(--key-ink); }
+  .contact{ position:relative; padding-block:clamp(28px, 4vw, 56px) 24px; margin-top:-3px; background:var(--key); color:var(--key-ink); }
   .contact :focus-visible{ outline-color:var(--key-ink); }
   .contact h2{ font-family:var(--display); font-weight:900; font-size:clamp(2.6rem, 10.8vw, 10.8rem); line-height:1; text-wrap:balance; }
   .contact .lead{ margin-top:20px; font-size:clamp(1.15rem, 1.8vw, 1.45rem); }
@@ -305,7 +321,7 @@
     width:min(1480px, 100vw - 32px); max-width:none; height:min(940px, 100dvh - 32px); max-height:none; padding:0; margin:auto; overflow:hidden;
     border:0; border-radius:var(--radius); background:var(--bg); color:var(--ink);
   }
-  .project::backdrop{ background:rgb(4 6 13 / .88); }
+  .project::backdrop{ background:rgb(8 11 18 / .88); }
   .project[open]{ display:grid; grid-template:"stage head" auto "stage foot" minmax(0, 1fr) / minmax(0, 1fr) clamp(280px, 25vw, 350px); }
   .project-head{ grid-area:head; display:grid; grid-template-columns:minmax(0, 1fr) 44px; gap:0 12px; padding:22px 20px 20px 24px; }
   .project-head h2{ align-self:center; font-family:var(--display); font-weight:800; font-variation-settings:'wdth' 100; font-size:clamp(1.35rem, 2vw, 1.8rem); line-height:1.1; text-wrap:balance; }
@@ -368,11 +384,9 @@
     .card, .grid.is-filtered .card{ grid-column:span 6; }
     .grid:not(.is-filtered) .card:nth-child(n){ margin-top:0; }
     .grid:not(.is-filtered) .is-wide:nth-child(n) button{ display:block; }
-    .card-media::after{ translate:-52% 0; }
     .path-chart{ --label:0px; }
     .job button{ grid-template-columns:minmax(0, 1fr) 28px; }
     .job-lane{ grid-column:1 / 3; margin-top:12px; }
-    .path-years span{ padding-left:4px; }
     .path-years span:nth-child(even){ display:none; }
     .project{ width:100vw; height:100dvh; border-radius:0; }
     .project[open]{ grid-template:"head" auto "stage" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); }
@@ -384,7 +398,7 @@
   }
   @media (max-width:480px){
     .top li a{ padding:0 7px; font-size:15px; }
-    .top .logo img{ width:54px; }
+    .mark{ font-size:18px; } .mark svg{ width:23px; height:20px; }
     .is-scrolled .top-bar{ padding-inline:12px; }
     .contact-row .btn, .proof li, .proof .btn{ width:100%; }
     .proof .btn{ justify-content:flex-start; }
@@ -407,12 +421,9 @@
 
 <a class="skip" href="#work">Skip to the work</a>
 
-<div class="night">
-<canvas id="sky" aria-hidden="true"></canvas>
-
 <header class="top" id="top">
   <div class="top-bar">
-    <a class="logo" href="#home" aria-label="ARIE, back to top"><img src="pict/logo.png" alt="" width="286" height="138"></a>
+    <a class="logo" href="#home" aria-label="ARIE, back to top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 30 26" width="30" height="26"><path d="M15 0 30 26H0z"/></svg>RIE</span></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#skills"><span>Skills</span></a></li>
@@ -423,6 +434,10 @@
     </nav>
   </div>
 </header>
+
+<div class="night">
+<canvas id="sky" aria-hidden="true"></canvas>
+
 
 <main>
   <div class="hero" id="home">
@@ -482,22 +497,22 @@
       <p class="sr" id="found" role="status"></p>
       <div class="grid" id="grid">
         <article class="card is-wide" data-category="3d" data-label="3D Animation" data-tool="Blender" data-youtube="7LkRDoK1qb8" data-cover="project-1" data-desc="Character animation, dialogue lip-sync and body mechanics created in Blender.">
-          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #5d5b5c, #665850, #817062)"><img src="pict/project-1.jpg" width="1435" height="831" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Blender Showreel</b><small><img src="pict/tool-blender.png" width="18" height="18" loading="lazy" alt="">Blender, 3D Animation</small><span class="card-desc">Character animation, dialogue lip-sync and body mechanics created in Blender.</span></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:#665850"><img src="pict/project-1.jpg" width="1435" height="831" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Blender Showreel</b><small><img src="pict/tool-blender.png" width="18" height="18" loading="lazy" alt="">Blender, 3D Animation</small><span class="card-desc">Character animation, dialogue lip-sync and body mechanics created in Blender.</span></span></button></h3>
         </article>
         <article class="card is-wide" data-category="3d" data-label="3D Animation" data-tool="Maya" data-youtube="jCf395ERAik" data-cover="project-2" data-desc="Character acting, expressive performance and weight, created in Autodesk Maya.">
-          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #5083ba, #7d6561, #8ea1ad)"><img src="pict/project-2.jpg" width="1910" height="1080" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Maya Showreel</b><small><img src="pict/tool-maya.png" width="18" height="18" loading="lazy" alt="">Maya, 3D Animation</small><span class="card-desc">Character acting, expressive performance and weight, created in Autodesk Maya.</span></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:#7d6561"><img src="pict/project-2.jpg" width="1910" height="1080" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Maya Showreel</b><small><img src="pict/tool-maya.png" width="18" height="18" loading="lazy" alt="">Maya, 3D Animation</small><span class="card-desc">Character acting, expressive performance and weight, created in Autodesk Maya.</span></span></button></h3>
         </article>
         <article class="card" data-category="design" data-label="Graphic Design" data-tool="Alight Motion" data-prefix="project-3-photo-" data-photos="11" data-desc="Character illustration combined with bold typography, designed for apparel and merchandise.">
-          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #b4968b, #7f755e, #9d9562)"><img src="pict/project-3.jpg" width="1080" height="1121" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Character Graphic Layout</b><small><img src="pict/tool-alignmotion.png" width="18" height="18" loading="lazy" alt="">Alight Motion, 11 images</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:#7f755e"><img src="pict/project-3.jpg" width="1080" height="1121" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Character Graphic Layout</b><small><img src="pict/tool-alignmotion.png" width="18" height="18" loading="lazy" alt="">Alight Motion, 11 images</small></span></button></h3>
         </article>
         <article class="card" data-category="design" data-label="Graphic Design" data-tool="Figma" data-prefix="project-4-photo-" data-photos="14" data-desc="Promotional graphics for services and events, with bold typography and festive visuals.">
-          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #ed991c, #db6915, #a79a45)"><img src="pict/project-4.jpg" width="1024" height="768" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Event Promotion Graphic</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 14 images</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:#db6915"><img src="pict/project-4.jpg" width="1024" height="768" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>Event Promotion Graphic</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 14 images</small></span></button></h3>
         </article>
         <article class="card" data-category="uiux" data-label="UI/UX" data-tool="Figma" data-prefix="project-5-photo-" data-photos="2" data-desc="Practical UI/UX studies exploring modern interface conventions.">
-          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #17125d, #6f66a9, #15105e)"><img src="pict/project-5.jpg" width="1600" height="1200" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX App Explorations</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 2 images</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:#6f66a9"><img src="pict/project-5.jpg" width="1600" height="1200" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX App Explorations</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, 2 images</small></span></button></h3>
         </article>
         <article class="card" data-category="uiux" data-label="UI/UX" data-tool="Figma" data-prefix="project-6-photo-" data-photos="1" data-desc="Real-world web design projects and study concepts across desktop and mobile.">
-          <h3><button type="button"><span class="card-media" style="background:linear-gradient(135deg, #d5afa0, #c1bbbb, #e4dad6)"><img src="pict/project-6.jpg" width="6487" height="5265" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX Design Projects</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, UI/UX</small></span></button></h3>
+          <h3><button type="button"><span class="card-media" style="background:#c1bbbb"><img src="pict/project-6.jpg" width="6487" height="5265" decoding="async" loading="lazy" alt="" draggable="false"></span><span class="card-text"><b>UI/UX Design Projects</b><small><img src="pict/tool-figma.png" width="18" height="18" loading="lazy" alt="">Figma, UI/UX</small></span></button></h3>
         </article>
       </div>
       <div class="empty" id="empty" hidden><p id="emptyText"></p><button type="button" class="btn" id="showAll">Show all projects</button></div>
@@ -544,7 +559,7 @@
             <div class="job-more"><div><p>Gained graphic design and video editing skills through school extracurriculars to create promotional media for events.</p></div></div>
           </li>
         </ol>
-        <div class="path-cursor" id="pathCursor" aria-hidden="true"><span></span></div>
+        <div class="path-cursor" id="pathCursor" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -688,6 +703,7 @@
       s.style.left = y * 1200 / total + '%';
       years.appendChild(s);
     }
+    var tag = years.appendChild(document.createElement('b')), marks = [].slice.call(years.querySelectorAll('span'));
     jobs.forEach(function(job, i){
       var b = job.querySelector('button'), more = job.querySelector('.job-more');
       if(!b) return;
@@ -705,6 +721,8 @@
     api.openJob = setOpen;
     function clear(){
       cursor.classList.remove('is-on');
+      tag.classList.remove('is-on');
+      marks.forEach(function(s){ s.classList.remove('is-under'); });
       jobs.forEach(function(j){ j.classList.remove('is-live'); });
     }
     chart.addEventListener('pointermove', function(e){
@@ -713,7 +731,12 @@
       var m = Math.floor(x * total);
       cursor.classList.add('is-on');
       cursor.style.left = e.clientX - chart.getBoundingClientRect().left + 'px';
-      cursor.firstChild.textContent = months[m % 12] + ' ' + (2017 + Math.floor(m / 12));
+      tag.textContent = months[m % 12] + ' ' + (2017 + Math.floor(m / 12));
+      tag.classList.add('is-on');
+      /* Keep the label inside the row, and step aside the years it would touch. */
+      var w = tag.offsetWidth, left = clamp(e.clientX - r.left - w / 2, 0, r.width - w);
+      tag.style.left = left + 'px';
+      marks.forEach(function(s){ s.classList.toggle('is-under', s.offsetLeft < left + w + 6 && s.offsetLeft + s.offsetWidth > left - 6); });
       jobs.forEach(function(j){
         j.classList.toggle('is-live', m >= +j.style.getPropertyValue('--s') && m < +j.style.getPropertyValue('--e'));
       });
@@ -1036,11 +1059,11 @@ window.Gallery = (function(){
         var y = ((s.y - shift * s.depth) % h + h) % h;
         var x = s.x - drift * s.depth * 260;
         ctx.globalAlpha = fade * s.a * (.62 + .38 * Math.sin(time * s.speed + s.p));
-        ctx.fillStyle = s.pink ? '#f7bdd2' : '#eaf2fa';
+        ctx.fillStyle = s.pink ? '#f7bdd2' : '#f4f2ec';
         ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.3); ctx.fill();
         if(mouse && Math.hypot(x - mouse.x, y - mouse.y) < 190) near.push({ x: x, y: y });
       });
-      ctx.strokeStyle = '#a9c4da'; ctx.lineWidth = 1;
+      ctx.strokeStyle = '#a4a8b0'; ctx.lineWidth = 1;
       near.forEach(function(a, i){
         near.slice(i + 1).forEach(function(b){
           var d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1123,7 +1146,7 @@ window.Gallery = (function(){
       'precision highp float;varying vec2 v;uniform sampler2D k;uniform vec3 l;uniform vec3 tint;uniform float px;',
       'void main(){float r=length(v);vec4 c=texture2D(k,v*.5+.5);vec2 q=c.xy*2.-1.;vec3 m=vec3(q,sqrt(max(0.,1.-dot(q,q))));',
       'vec3 n=vec3(v,sqrt(max(0.,1.-r*r)));float s=dot(n,l),d=max(0.,dot(m,l))*smoothstep(-.06,.14,s);',
-      'd=pow(d,.62);vec3 col=tint*c.z*d*1.12+vec3(.030,.043,.082)*(.6+c.z)*(1.-d);',
+      'd=pow(d,.62);vec3 col=tint*c.z*d*1.12+vec3(.030,.066,.074)*(.6+c.z)*(1.-d);',
       'float a=1.-smoothstep(1.-px,1.,r);gl_FragColor=vec4(col*a,a);}'
     ].join('\n');
 
@@ -1168,7 +1191,7 @@ window.Gallery = (function(){
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      gl.uniform3f(tint, .93, .91, .965);
+      gl.uniform3f(tint, 1.0, .905, .69);
       document.documentElement.classList.add('has-gl');
     }catch(err){ draw = null; }
 
